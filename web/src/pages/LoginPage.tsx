@@ -5,7 +5,7 @@ import type { CurrentUser } from '../types';
 import { BrandLogo } from '../components/BrandLogo';
 
 export const LoginPage: React.FC = () => {
-  const { login, addToast } = useApp();
+  const { login, addToast, isDemoMode } = useApp();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
@@ -84,7 +84,7 @@ export const LoginPage: React.FC = () => {
               </label>
               <button
                 type="button"
-                onClick={() => addToast('Default demo password is: password123', 'info')}
+                onClick={() => addToast('Please contact university administration to reset your credentials.', 'info')}
                 className="text-[11px] font-medium text-zinc-500 hover:text-zinc-900 transition-colors cursor-pointer"
               >
                 Forgot password?
@@ -131,45 +131,47 @@ export const LoginPage: React.FC = () => {
           </button>
         </form>
 
-        {/* Demo Quick Access */}
-        <div className="mt-6 pt-5 border-t border-zinc-100">
-          <div className="flex items-center justify-between text-[11px] text-zinc-500 mb-2.5">
-            <span className="font-medium">Quick Demo Role Login:</span>
-            <span className="text-[10px] text-zinc-400 font-mono">1-click</span>
+        {/* Demo Quick Access (Rendered only when server is configured with DEMO_MODE=true) */}
+        {isDemoMode && (
+          <div className="mt-6 pt-5 border-t border-zinc-100">
+            <div className="flex items-center justify-between text-[11px] text-zinc-500 mb-2.5">
+              <span className="font-medium">Quick Demo Role Login:</span>
+              <span className="text-[10px] text-zinc-400 font-mono">1-click</span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => handleDemoLogin(DEMO_USERS[0])}
+                className="py-2 px-2.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-lg text-center transition-colors cursor-pointer group"
+              >
+                <div className="font-semibold text-xs text-zinc-900 group-hover:text-zinc-950">Admin</div>
+                <div className="text-[10px] text-zinc-500">Registrar</div>
+              </button>
+
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => handleDemoLogin(DEMO_USERS[1])}
+                className="py-2 px-2.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-lg text-center transition-colors cursor-pointer group"
+              >
+                <div className="font-semibold text-xs text-zinc-900 group-hover:text-zinc-950">Faculty</div>
+                <div className="text-[10px] text-zinc-500">Lahore</div>
+              </button>
+
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => handleDemoLogin(DEMO_USERS[2])}
+                className="py-2 px-2.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-lg text-center transition-colors cursor-pointer group"
+              >
+                <div className="font-semibold text-xs text-zinc-900 group-hover:text-zinc-950">Student</div>
+                <div className="text-[10px] text-zinc-500">Ali Raza</div>
+              </button>
+            </div>
           </div>
-
-          <div className="grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              disabled={isSubmitting}
-              onClick={() => handleDemoLogin(DEMO_USERS[0])}
-              className="py-2 px-2.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-lg text-center transition-colors cursor-pointer group"
-            >
-              <div className="font-semibold text-xs text-zinc-900 group-hover:text-zinc-950">Admin</div>
-              <div className="text-[10px] text-zinc-500">Registrar</div>
-            </button>
-
-            <button
-              type="button"
-              disabled={isSubmitting}
-              onClick={() => handleDemoLogin(DEMO_USERS[1])}
-              className="py-2 px-2.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-lg text-center transition-colors cursor-pointer group"
-            >
-              <div className="font-semibold text-xs text-zinc-900 group-hover:text-zinc-950">Faculty</div>
-              <div className="text-[10px] text-zinc-500">Lahore</div>
-            </button>
-
-            <button
-              type="button"
-              disabled={isSubmitting}
-              onClick={() => handleDemoLogin(DEMO_USERS[2])}
-              className="py-2 px-2.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-lg text-center transition-colors cursor-pointer group"
-            >
-              <div className="font-semibold text-xs text-zinc-900 group-hover:text-zinc-950">Student</div>
-              <div className="text-[10px] text-zinc-500">Ali Raza</div>
-            </button>
-          </div>
-        </div>
+        )}
       </div>
 
       {/* Footer */}

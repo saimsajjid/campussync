@@ -65,7 +65,7 @@ interface AppContextType {
   isDemoMode: boolean;
   duplicateRecordPrompt: DuplicateRecordInfo | null;
   setDuplicateRecordPrompt: React.Dispatch<React.SetStateAction<DuplicateRecordInfo | null>>;
-  login: (email: string, password?: string) => Promise<CurrentUser>;
+  login: (email: string, password: string) => Promise<CurrentUser>;
   logout: () => Promise<void>;
   activeCampus: CampusCode | 'all';
   setActiveCampus: (campus: CampusCode | 'all') => void;
@@ -191,7 +191,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [currentUser]);
 
-  const login = async (email: string, password = 'password123'): Promise<CurrentUser> => {
+  const login = async (email: string, password: string): Promise<CurrentUser> => {
     const res = await loginUser(email, password);
     setCurrentUser(res.user);
     if (res.user?.campus) {

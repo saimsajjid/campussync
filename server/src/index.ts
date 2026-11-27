@@ -18,7 +18,7 @@ import { demoRoutes } from './routes/demo.js';
 
 dotenv.config();
 
-import { validateProductionSecrets, DEFAULT_JWT_SECRET, INSECURE_JWT_SECRETS } from './config/security.js';
+import { validateProductionSecrets, DEFAULT_JWT_SECRET, INSECURE_JWT_SECRETS, getCookieSecret } from './config/security.js';
 export { validateProductionSecrets, DEFAULT_JWT_SECRET, INSECURE_JWT_SECRETS };
 
 const __filename = fileURLToPath(import.meta.url);
@@ -44,14 +44,20 @@ async function main() {
     }
 
     // 2. Middleware Plugins
+    const allowedOrigins = process.env.ALLOWED_ORIGINS
+      ? process.env.ALLOWED_ORIGINS.split(',').map((o) => o.trim())
+      : process.env.NODE_ENV === 'production'
+      ? ['https://campussync.ourfabrica.com', 'https://150.136.103.208.sslip.io']
+      : true;
+
     await fastify.register(cors, {
-      origin: true,
+      origin: allowedOrigins,
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     });
 
     await fastify.register(cookie, {
-      secret: process.env.COOKIE_SECRET || 'campussync-cookie-secret-key-32chars',
+      secret: getCookieSecret(),
     });
 
     // 3. Register API Routes
@@ -60,7 +66,9 @@ async function main() {
     await fastify.register(conflictRoutes);
     await fastify.register(studentRoutes);
     await fastify.register(adminRoutes);
-    await fastify.register(demoRoutes);
+    if (process.env.DEMO_MODE === 'true') {
+      await fastify.register(demoRoutes);
+    }
 
     // 4. Serve Single-Container Built Frontend if web/dist exists
     const webDistPath = path.resolve(__dirname, '../../web/dist');

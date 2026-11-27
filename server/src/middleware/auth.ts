@@ -1,8 +1,7 @@
 import type { FastifyRequest, FastifyReply } from 'fastify';
 import jwt from 'jsonwebtoken';
 import type { CurrentUser } from '@campussync/shared';
-
-const JWT_SECRET = process.env.JWT_SECRET || 'campussync-hackathon-secret-key-2026';
+import { getJwtSecret } from '../config/security.js';
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -19,7 +18,7 @@ export async function authenticateUser(request: FastifyRequest, reply: FastifyRe
   }
 
   try {
-    const decoded = jwt.verify(token, JWT_SECRET) as CurrentUser;
+    const decoded = jwt.verify(token, getJwtSecret()) as CurrentUser;
     request.user = decoded;
   } catch (err) {
     return reply.status(401).send({ error: 'Invalid or expired token' });

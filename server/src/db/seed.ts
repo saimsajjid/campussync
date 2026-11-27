@@ -2,10 +2,10 @@ import { pool, withTransaction } from './pool.js';
 import { processOperation } from '../services/applyEdit.js';
 import type { CurrentUser } from '@campussync/shared';
 import crypto from 'crypto';
+import { getPasswordSalt } from '../config/security.js';
 
 function hashPassword(password: string): string {
-  // Simple sha256 hash with salt for demo accounts
-  return crypto.createHash('sha256').update(password + 'campussync-salt').digest('hex');
+  return crypto.createHash('sha256').update(password + getPasswordSalt()).digest('hex');
 }
 
 export async function seedDatabase(forceClean = false) {
@@ -27,7 +27,8 @@ export async function seedDatabase(forceClean = false) {
     const usersCountRes = await client.query('SELECT COUNT(*) FROM users');
     if (parseInt(usersCountRes.rows[0].count, 10) === 0) {
       console.log('Seeding demo users (2 admins, 3 faculty across campuses, 1 student)...');
-      const defaultPasswordHash = hashPassword('password123');
+      const defaultPassword = process.env.DEFAULT_SEED_PASSWORD || 'password123';
+      const defaultPasswordHash = hashPassword(defaultPassword);
 
       await client.query(
         `INSERT INTO users (id, name, email, password_hash, role, campus) VALUES

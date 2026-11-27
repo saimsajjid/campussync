@@ -3,11 +3,10 @@ import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
 import { pool } from '../db/pool.js';
 import type { CurrentUser } from '@campussync/shared';
-
-const JWT_SECRET = process.env.JWT_SECRET || 'campussync-hackathon-secret-key-2026';
+import { getJwtSecret, getPasswordSalt } from '../config/security.js';
 
 function hashPassword(password: string): string {
-  return crypto.createHash('sha256').update(password + 'campussync-salt').digest('hex');
+  return crypto.createHash('sha256').update(password + getPasswordSalt()).digest('hex');
 }
 
 export const authRoutes: FastifyPluginAsync = async (fastify) => {
@@ -28,7 +27,7 @@ export const authRoutes: FastifyPluginAsync = async (fastify) => {
     }
 
     const user: CurrentUser = userRes.rows[0];
-    const token = jwt.sign(user, JWT_SECRET, { expiresIn: '7d' });
+    const token = jwt.sign(user, getJwtSecret(), { expiresIn: '7d' });
 
     const isSecure = process.env.COOKIE_SECURE === 'true';
 
@@ -57,7 +56,7 @@ export const authRoutes: FastifyPluginAsync = async (fastify) => {
     }
 
     try {
-      const decoded = jwt.verify(token, JWT_SECRET) as CurrentUser;
+      const decoded = jwt.verify(token, getJwtSecret()) as CurrentUser;
       return reply.send({
         user: decoded,
         demoMode: process.env.DEMO_MODE === 'true',

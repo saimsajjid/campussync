@@ -200,6 +200,22 @@ export async function processOperation(
   }
 
   // 4. Server-Side Permission Check (FR-1.2, FR-4.1)
+  const ALLOWED_STUDENT_COLUMNS = new Set([
+    'phone', 'email', 'address', 'emergency_contact',
+    'attendance', 'remarks', 'full_name', 'program',
+    'campus', 'semester', 'status', 'reg_no', 'cnic'
+  ]);
+
+  if (!ALLOWED_STUDENT_COLUMNS.has(field)) {
+    return recordAndReturn({
+      opId,
+      status: 'rejected',
+      studentId,
+      field,
+      reason: `Invalid or unauthorized student field: ${field}`,
+    });
+  }
+
   const perm = canUserEditField(actor.role, actor.campus, actor.student_id, field, student);
   if (!perm.allowed) {
     return recordAndReturn({
