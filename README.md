@@ -1,6 +1,7 @@
 # CampusSync
 
 [![Hackathon Winner](https://img.shields.io/badge/🥉_3rd_Place_Winner-Build_for_Campus_2026-FF8C00?style=for-the-badge&logo=trophy&logoColor=white)](#-awards--recognition)
+
 [![CI](https://github.com/saimsajjid/campussync/actions/workflows/ci.yml/badge.svg)](https://github.com/saimsajjid/campussync/actions/workflows/ci.yml)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7+-blue.svg)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-20_LTS-green.svg)](https://nodejs.org/)
