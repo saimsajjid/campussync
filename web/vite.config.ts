@@ -88,7 +88,7 @@ export default defineConfig({
       ['/sync', '/auth', '/conflicts', '/students', '/admin', '/demo', '/events', '/health', '/config'].map((route) => [
         route,
         {
-          target: 'http://150.136.103.208',
+          target: process.env.VITE_BACKEND_URL || 'http://localhost:3050',
           changeOrigin: true,
           cookieDomainRewrite: '',
           cookiePathRewrite: '/',

@@ -47,7 +47,7 @@ async function main() {
     const allowedOrigins = process.env.ALLOWED_ORIGINS
       ? process.env.ALLOWED_ORIGINS.split(',').map((o) => o.trim())
       : process.env.NODE_ENV === 'production'
-      ? ['https://campussync.ourfabrica.com', 'https://150.136.103.208.sslip.io']
+      ? ['https://campussync.ourfabrica.com']
       : true;
 
     await fastify.register(cors, {

@@ -11,7 +11,6 @@
 An offline-first student information system for multi-campus universities. Built with deterministic field-level synchronization, idempotent retry queues, 3-way conflict resolution, and an append-only audit ledger backed by PostgreSQL row locks.
 
 - **Production Deployment:** [https://campussync.ourfabrica.com](https://campussync.ourfabrica.com)
-- **Fallback Mirror:** [https://150.136.103.208.sslip.io](https://150.136.103.208.sslip.io)
 
 ---
 

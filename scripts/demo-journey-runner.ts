@@ -14,7 +14,7 @@
  * 10. Integrity suite all-pass gate
  */
 
-const BASE_URL = process.env.TEST_TARGET || 'http://150.136.103.208.sslip.io';
+const BASE_URL = process.env.TEST_TARGET || 'http://localhost:3050';
 
 interface JourneyStepResult {
   step: number;
