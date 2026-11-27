@@ -45,5 +45,7 @@ docs/*.txt
 
 # Local assets and presentation files
 *.pptx
+*.mp4
+video_scratch/
 create_presentation.py
 /screenshots/

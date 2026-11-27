@@ -1,5 +1,6 @@
 # CampusSync
 
+[![Hackathon Winner](https://img.shields.io/badge/🥉_3rd_Place_Winner-Build_for_Campus_2026-FF8C00?style=for-the-badge&logo=trophy&logoColor=white)](#-awards--recognition)
 [![CI](https://github.com/saimsajjid/campussync/actions/workflows/ci.yml/badge.svg)](https://github.com/saimsajjid/campussync/actions/workflows/ci.yml)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7+-blue.svg)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-20_LTS-green.svg)](https://nodejs.org/)
@@ -11,6 +12,19 @@ An offline-first student information system for multi-campus universities. Built
 
 - **Production Deployment:** [https://campussync.ourfabrica.com](https://campussync.ourfabrica.com)
 - **Fallback Mirror:** [https://150.136.103.208.sslip.io](https://150.136.103.208.sslip.io)
+
+---
+
+## 🏆 Awards & Recognition
+
+CampusSync was awarded **3rd Place 🥉** at the **Build for Campus Hackathon 2026** organized by **timetablr. × Google Developer Groups on Campus (GDGoC) PAF-IAST** on November 26, 2026.
+
+- **Team:** CrackHacks
+- **Members:** Saim Sajid, Muhammad Ameen, Muhammad Asadullah Waheed
+
+<p align="center">
+  <img src="docs/certificate_3rd_place.png" alt="Build for Campus Hackathon 2026 - 3rd Place Award" width="700" />
+</p>
 
 ---
 
@@ -200,6 +214,6 @@ TEST_BASE_URL=http://localhost:3050 npx tsx scripts/test-plan-suite.ts
 
 ## Project Repository & Deployment
 
-- **Author:** Saim Sajid  
+- **Team:** CrackHacks (Saim Sajid, Muhammad Ameen, Muhammad Asadullah Waheed)  
 - **Repository:** [https://github.com/saimsajjid/campussync](https://github.com/saimsajjid/campussync)  
 - **Production URL:** [https://campussync.ourfabrica.com](https://campussync.ourfabrica.com)
